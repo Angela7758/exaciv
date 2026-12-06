@@ -1,7 +1,8 @@
 import {describe,it,expect} from 'vitest';
-import {pathwayCoverage,applicableLessons,completedApplicable,completeExamAvailable} from '@/lib/catalogue-coverage';
+import {pathwayCoverage,applicableLessons,completedApplicable,completeExamAvailable,EXAM_THEME_QUOTAS} from '@/lib/catalogue-coverage';
 describe('Couverture réelle par parcours',()=>{
- it('blocks complete exams without five populated themes and a reviewed 28/12 split',()=>{const rows=Array.from({length:5},()=>({total:8,knowledge:6,scenario:3}));expect(completeExamAvailable(rows)).toBe(true);expect(completeExamAvailable(rows.map(r=>({...r,knowledge:0,scenario:0})))).toBe(false);expect(completeExamAvailable([{total:0,knowledge:0,scenario:0},...rows.slice(1)])).toBe(false);});
+ it('blocks complete exams without five populated themes and a reviewed 28/12 split',()=>{const rows=[11,6,11,8,4].map(total=>({total,knowledge:6,scenario:3}));expect(completeExamAvailable(rows)).toBe(true);expect(completeExamAvailable(rows.map(r=>({...r,knowledge:0,scenario:0})))).toBe(false);expect(completeExamAvailable([{total:0,knowledge:0,scenario:0},...rows.slice(1)])).toBe(false);});
+ it('applies the official 11/6/11/8/4 split per theme',()=>{expect(EXAM_THEME_QUOTAS.reduce((a,b)=>a+b,0)).toBe(40);expect(completeExamAvailable(Array.from({length:5},()=>({total:8,knowledge:6,scenario:3})))).toBe(false);expect(completeExamAvailable([11,6,11,8,4].map(total=>({total:total+5,knowledge:6,scenario:3})))).toBe(true);});
  it('garde les cinq thèmes et ne compte pas une classification non relue',()=>{
   const coverage=pathwayCoverage([{theme:'Institutions',exam_theme:null,pathways:['naturalisation'],question_type:'scenario',classification_reviewed_at:null}],'naturalisation');
   expect(coverage).toHaveLength(5);
