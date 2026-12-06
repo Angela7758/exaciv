@@ -22,3 +22,13 @@ export function validateBulkUpdate(update:BulkUpdate):string|null{
 export function bulkUpdateNotice(publishedCount:number):string|null{
  return publishedCount>0?'Cette modification sera visible par les apprenants seulement après republication.':null;
 }
+
+// Workflow steps run one audited admin_command per question; each step only applies to drafts in its source status.
+export const WORKFLOW_SOURCE={question_submit:'draft',question_verify:'pending',question_publish:'verified'} as const;
+export type WorkflowAction=keyof typeof WORKFLOW_SOURCE;
+export function workflowTargets<T extends {id:string;status:string}>(drafts:readonly T[],ids:ReadonlySet<string>,action:WorkflowAction):T[]{return drafts.filter(d=>ids.has(d.id)&&d.status===WORKFLOW_SOURCE[action]).slice(0,BULK_MAX);}
+export function workflowNotice(done:number,failed:number){return `${done} question${done>1?'s':''} traitée${done>1?'s':''}`+(failed?` · ${failed} en erreur`:'')+'.';}
+/** IDs pasted for a fixed test: split on spaces, commas, semicolons or new lines; order kept, duplicates removed. */
+export function parseQuestionIds(text:string){return [...new Set(text.split(/[\s,;]+/).map(v=>v.trim()).filter(Boolean))];}
+/** Questions whose ID starts with « paper- » are reserved for fixed mock exam papers (column exam_only). */
+export const isExamOnlyId=(id:string)=>id.startsWith('paper-');

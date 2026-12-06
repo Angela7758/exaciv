@@ -456,6 +456,7 @@ export type Database = {
           content_revision: number
           correct_option_id: string | null
           exam_theme: string | null
+          exam_only: boolean
           explanation: string
           id: string
           lesson_id: string | null

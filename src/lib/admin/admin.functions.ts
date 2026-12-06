@@ -36,7 +36,7 @@ export const adminOverviewData=createServerFn({method:'POST'}).middleware([requi
  const since=new Date(Date.now()-data.days*86400000).toISOString();
  const [accounts,questions,lessons,reports]=await Promise.all([
   db.from('profiles').select('id',{count:'exact',head:true}).gte('created_at',since),
-  db.from('learning_questions').select('theme,exam_theme,pathways,question_type,classification_reviewed_at').eq('published',true),
+  db.from('learning_questions').select('theme,exam_theme,pathways,question_type,classification_reviewed_at').eq('published',true).eq('exam_only',false),
   db.from('learning_lessons').select('topic').eq('published',true),
   db.from('question_reports').select('id',{count:'exact',head:true}).eq('status','open')
  ]);

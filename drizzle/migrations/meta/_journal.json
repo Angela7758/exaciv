@@ -253,6 +253,13 @@
       "when": 1793010905355,
       "tag": "0035_admin_media_bucket_and_bulk_actions",
       "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1796550846616,
+      "tag": "0036_exam_papers_and_official_exam_composition",
+      "breakpoints": true
     }
   ]
 }
